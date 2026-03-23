@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Skills 完全マニュアル</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4338ca;
+    --accent: #f59e0b;
+    --accent2: #10b981;
+    --danger: #ef4444;
+    --bg: #0f0f1a;
+    --bg2: #1a1a2e;
+    --bg3: #16213e;
+    --card: #1e1e3a;
+    --card2: #252545;
+    --border: #3a3a6a;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --win-chrome: #2d2d2d;
+    --win-red: #ff5f57;
+    --win-yellow: #febc2e;
+    --win-green: #28c840;
+    --highlight-yellow: rgba(245, 158, 11, 0.2);
+    --highlight-red: rgba(239, 68, 68, 0.15);
+    --highlight-blue: rgba(99, 102, 241, 0.2);
+    --highlight-green: rgba(16, 185, 129, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* === HEADER === */
+  .hero {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a3e 40%, #0f1a2e 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(99,102,241,0.2);
+    border: 1px solid var(--primary);
+    color: #a5b4fc;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #a5b4fc, #c7d2fe, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .hero-tag.mac { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+  .hero-tag.win { border-color: rgba(99,102,241,0.5); color: #a5b4fc; }
+
+  /* === LAYOUT === */
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* === TOC === */
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin: 40px 0 10px;
+    overflow: hidden;
+  }
+  .toc-header {
+    background: linear-gradient(90deg, rgba(99,102,241,0.2), transparent);
+    padding: 16px 24px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #a5b4fc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .toc-body {
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .toc-item:hover { color: #a5b4fc; }
+  .toc-num {
+    width: 22px; height: 22px;
+    background: rgba(99,102,241,0.2);
+    border: 1px solid rgba(99,102,241,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* === SECTION === */
+  .section {
+    margin: 48px 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-number {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900;
+    font-size: 18px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(99,102,241,0.4);
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  /* === CALLOUT === */
+  .callout {
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 14px;
+  }
+  .callout.info { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); }
+  .callout.warning { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+  .callout.success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); }
+  .callout.danger { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); }
+  .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body strong { display: block; margin-bottom: 4px; }
+  .callout.info .callout-body strong { color: #a5b4fc; }
+  .callout.warning .callout-body strong { color: #fcd34d; }
+  .callout.success .callout-body strong { color: #6ee7b7; }
+  .callout.danger .callout-body strong { color: #fca5a5; }
+
+  /* === STEP === */
+  .steps { display: flex; flex-direction: column; gap: 20px; }
+  .step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .step-header {
+    background: linear-gradient(90deg, rgba(99,102,241,0.12), transparent);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-badge {
+    background: var(--primary);
+    color: white;
+    font-weight: 900;
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+  }
+  .step-badge.mac { background: var(--accent2); }
+  .step-badge.win { background: #3b82f6; }
+  .step-badge.both { background: linear-gradient(90deg, var(--accent2), #3b82f6); }
+  .step-title { font-weight: 700; font-size: 15px; }
+  .step-body { padding: 20px; }
+  .step-body p { margin-bottom: 12px; color: var(--text-muted); font-size: 14px; }
+  .step-body p:last-child { margin-bottom: 0; }
+
+  /* === MOCKUP BROWSER === */
+  .browser-frame {
+    background: #1a1a2e;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .browser-chrome {
+    background: var(--win-chrome);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .dot.red { background: var(--win-red); }
+  .dot.yellow { background: var(--win-yellow); }
+  .dot.green { background: var(--win-green); }
+  .browser-url {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .browser-url .domain { color: #a5b4fc; }
+  .browser-content {
+    padding: 0;
+    position: relative;
+  }
+
+  /* === UI MOCKUP === */
+  .ui-mock {
+    background: #0d1117;
+    padding: 20px;
+  }
+  .ui-nav {
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: -20px -20px 16px;
+  }
+  .ui-logo {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ui-logo-icon {
+    width: 24px; height: 24px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .ui-nav-links {
+    display: flex;
+    gap: 12px;
+    margin-left: 20px;
+  }
+  .ui-nav-link {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .ui-nav-link.active {
+    background: rgba(99,102,241,0.15);
+    color: #a5b4fc;
+  }
+  .ui-content {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+  }
+  .ui-sidebar {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .ui-sidebar-item {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+    cursor: pointer;
+  }
+  .ui-sidebar-item.active {
+    background: rgba(99,102,241,0.2);
+    color: #a5b4fc;
+    font-weight: 600;
+  }
+  .ui-sidebar-item:hover { background: rgba(255,255,255,0.05); }
+  .ui-main {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .ui-main-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .ui-main-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .toggle-info { display: flex; align-items: center; gap: 10px; }
+  .toggle-icon {
+    width: 32px; height: 32px;
+    background: rgba(99,102,241,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .toggle-label { font-size: 13px; font-weight: 600; }
+  .toggle-sub { font-size: 11px; color: var(--text-dim); }
+  .toggle-switch {
+    width: 40px; height: 22px;
+    background: var(--accent2);
+    border-radius: 11px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 2px; right: 2px;
+    transition: right 0.2s;
+  }
+  .toggle-switch.off {
+    background: #374151;
+  }
+  .toggle-switch.off::after { right: auto; left: 2px; }
+
+  /* === ANNOTATION === */
+  .annotated { position: relative; }
+  .annotation {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ann-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .ann-dot.red { background: #ef4444; color: white; }
+  .ann-dot.yellow { background: #f59e0b; color: black; }
+  .ann-dot.blue { background: #6366f1; color: white; }
+  .ann-dot.green { background: #10b981; color: white; }
+  .ann-label {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--text);
+  }
+
+  /* === ARROW ANNOTATIONS === */
+  .annotation-box {
+    background: var(--card2);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 8px 0;
+    position: relative;
+  }
+  .arrow-list { list-style: none; }
+  .arrow-list li {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+    color: var(--text-muted);
+    align-items: flex-start;
+  }
+  .arrow-list li:last-child { border-bottom: none; }
+  .arrow-marker {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .arrow-marker.a { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .arrow-marker.b { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .arrow-marker.c { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+  .arrow-marker.d { background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+  .arrow-marker.e { background: rgba(236,72,153,0.2); color: #f9a8d4; border: 1px solid rgba(236,72,153,0.3); }
+
+  /* === CODE BLOCK === */
+  .code-block {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .code-header {
+    background: #161b22;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #30363d;
+  }
+  .code-lang {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .code-copy {
+    font-size: 11px;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(99,102,241,0.1);
+    border: 1px solid rgba(99,102,241,0.2);
+  }
+  .code-body {
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .code-comment { color: #6e7681; }
+  .code-key { color: #ff7b72; }
+  .code-val { color: #a5d6ff; }
+  .code-str { color: #a8ff82; }
+  .code-heading { color: #d2a8ff; }
+
+  /* === HIGHLIGHT BLOCK === */
+  .highlight-block {
+    background: var(--card2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    border-left: 4px solid;
+  }
+  .highlight-block.yellow { border-color: var(--accent); }
+  .highlight-block.green { border-color: var(--accent2); }
+  .highlight-block.blue { border-color: var(--primary); }
+  .highlight-block.red { border-color: var(--danger); }
+  .highlight-block h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .highlight-block.yellow h4 { color: #fbbf24; }
+  .highlight-block.green h4 { color: #34d399; }
+  .highlight-block.blue h4 { color: #a5b4fc; }
+  .highlight-block.red h4 { color: #f87171; }
+  .highlight-block p, .highlight-block li {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* === COMPARISON TABLE === */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .compare-table th {
+    background: var(--card2);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+  .compare-table td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .compare-table .label { color: var(--text); font-weight: 600; }
+  .compare-table .mac-cell { background: rgba(16,185,129,0.04); }
+  .compare-table .win-cell { background: rgba(99,102,241,0.04); }
+  .tag-mac {
+    display: inline-block;
+    background: rgba(16,185,129,0.15);
+    border: 1px solid rgba(16,185,129,0.3);
+    color: #6ee7b7;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .tag-win {
+    display: inline-block;
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: #a5b4fc;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* === OS SPLIT === */
+  .os-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .os-card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .os-card-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  .os-card-header.mac { background: rgba(16,185,129,0.1); color: #6ee7b7; }
+  .os-card-header.win { background: rgba(99,102,241,0.1); color: #a5b4fc; }
+  .os-card-body { padding: 16px; font-size: 13px; color: var(--text-muted); }
+
+  /* === FILE TREE === */
+  .file-tree {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .tree-folder { color: #fbbf24; }
+  .tree-file { color: #a5d6ff; }
+  .tree-indent { padding-left: 20px; }
+  .tree-important { color: #f87171; font-weight: 600; }
+  .tree-line { color: var(--text-dim); }
+  .tree-badge {
+    background: rgba(239,68,68,0.2);
+    color: #f87171;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    margin-left: 8px;
+  }
+  .tree-badge.ok {
+    background: rgba(16,185,129,0.2);
+    color: #34d399;
+  }
+
+  /* === SKILL CARD === */
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-color: var(--primary); }
+  .skill-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .skill-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .skill-info p { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+  /* === ZIP VISUAL === */
+  .zip-flow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--card2);
+    border-radius: 12px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .zip-box {
+    background: var(--card);
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 100px;
+  }
+  .zip-box.result {
+    border-style: solid;
+    border-color: var(--accent2);
+    background: rgba(16,185,129,0.05);
+  }
+  .zip-box-icon { font-size: 28px; margin-bottom: 6px; }
+  .zip-box-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+  .zip-arrow {
+    font-size: 24px;
+    color: var(--primary);
+    font-weight: 900;
+  }
+
+  /* === SECTIONS DIVIDER === */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* === BADGE ROW === */
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge.blue { background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3); color: #a5b4fc; }
+  .badge.green { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #34d399; }
+  .badge.yellow { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: #fbbf24; }
+  .badge.red { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: #f87171; }
+
+  /* === FOOTER === */
+  .footer {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    margin-top: 60px;
+  }
+  .footer a { color: var(--primary); text-decoration: none; }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 680px) {
+    .hero h1 { font-size: 28px; }
+    .os-split { grid-template-columns: 1fr; }
+    .toc-body { grid-template-columns: 1fr; }
+    .ui-content { grid-template-columns: 1fr; }
+    .ui-sidebar { display: none; }
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; color: black; }
+    .browser-frame { border: 2px solid #ccc; }
+  }
+
+  .numbered-steps {
+    counter-reset: step-counter;
+    list-style: none;
+  }
+  .numbered-steps > li {
+    counter-increment: step-counter;
+    display: flex;
+    gap: 14px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .numbered-steps > li::before {
+    content: counter(step-counter);
+    width: 26px; height: 26px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .inline-key {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 1px 8px;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #a5b4fc;
+  }
+  .highlight-text {
+    background: rgba(245,158,11,0.15);
+    border-bottom: 2px solid var(--accent);
+    color: #fde68a;
+    padding: 0 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📖 完全マニュアル</div>
+  <h1>Claude Skills<br>徹底活用ガイド</h1>
+  <p>スキルの仕組みから作り方・インストール方法まで、Mac／Windowsどちらでも使えるように一冊にまとめました。</p>
+  <div class="hero-tags">
+    <span class="hero-tag mac">🍎 Mac 対応</span>
+    <span class="hero-tag win">🪟 Windows 対応</span>
+    <span class="hero-tag">🆓 Free プランから使える</span>
+    <span class="hero-tag">🔰 初心者OK</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-header">📋 もくじ</div>
+    <div class="toc-body">
+      <div class="toc-item"><span class="toc-num">1</span> Skills とは何か？</div>
+      <div class="toc-item"><span class="toc-num">2</span> 利用プランと前提条件</div>
+      <div class="toc-item"><span class="toc-num">3</span> コード実行をONにする</div>
+      <div class="toc-item"><span class="toc-num">4</span> 既存スキルを有効化する</div>
+      <div class="toc-item"><span class="toc-num">5</span> スキルのファイル構造</div>
+      <div class="toc-item"><span class="toc-num">6</span> SKILL.md を書く</div>
+      <div class="toc-item"><span class="toc-num">7</span> ZIPファイルを作る（Mac）</div>
+      <div class="toc-item"><span class="toc-num">8</span> ZIPファイルを作る（Win）</div>
+      <div class="toc-item"><span class="toc-num">9</span> アップロードする</div>
+      <div class="toc-item"><span class="toc-num">10</span> 動作確認・よくある問題</div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 1 ============ -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div>
+        <div class="section-title">Skills とは何か？</div>
+        <div class="section-subtitle">まずここから理解しましょう</div>
+      </div>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:14px;line-height:1.9;margin-bottom:16px;">
+      Claudeに「毎回同じ説明をしなくていい」ようにするのがSkillsです。<br>
+      あなたの仕事スタイル・文体・業務ルールをひとつのファイルにまとめてアップロードするだけで、Claudeが<span class="highlight-text">自動的に読み込んで適用</span>してくれます。
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0;">
+      <div class="skill-card" style="flex-direction:column;">
+        <div class="skill-icon" style="background:rgba(99,102,241,0.15);">🧠</div>
+        <div class="skill-info">
+          <h4>知識を記憶させる</h4>
+          <p>ブランドガイドライン・業界用語・社内ルールなどをClaudeに覚えさせられる</p>
+        </div>
+      </div>
+      <div class="skill-card" style="flex-direction:column;">
+        <div class="skill-icon" style="background:rgba(16,185,129,0.15);">⚡</div>
+        <div class="skill-info">
+          <h4>作業を自動化する</h4>
+          <p>WordやExcel生成・PDF作成などの複雑な手順をワンコマンドで実行</p>
+        </div>
+      </div>
+      <div class="skill-card" style="flex-direction:column;">
+        <div class="skill-icon" style="background:rgba(245,158,11,0.15);">✍️</div>
+        <div class="skill-info">
+          <h4>文体を固定する</h4>
+          <p>あなた独自のライティングスタイルをどのチャットでも再現できる</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">💡</div>
+      <div class="callout-body">
+        <strong>プロンプトとの違いは？</strong>
+        プロンプトは「毎回入力する指示」、Skillsは「一度設定するとClaudeが自動で参照する設定ファイル」です。料理でいえば、プロンプトは「今日はカレーにして」、Skillsは「うちはいつもこのレシピで作る」というレシピ帳のようなイメージ。
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 2 ============ -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div>
+        <div class="section-title">利用プランと前提条件</div>
+        <div class="section-subtitle">使えるプランを確認しよう</div>
+      </div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>プラン</th>
+          <th>既存スキルのON/OFF</th>
+          <th>カスタムスキルのアップロード</th>
+          <th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="label">🆓 Free</td>
+          <td>✅ 可能</td>
+          <td>✅ 可能</td>
+          <td style="color:var(--text-dim);">コード実行ONが必要</td>
+        </tr>
+        <tr>
+          <td class="label">⭐ Pro</td>
+          <td>✅ 可能</td>
+          <td>✅ 可能</td>
+          <td style="color:var(--text-dim);">個人利用に最適</td>
+        </tr>
+        <tr>
+          <td class="label">🚀 Max</td>
+          <td>✅ 可能</td>
+          <td>✅ 可能</td>
+          <td style="color:var(--text-dim);">制限なし</td>
+        </tr>
+        <tr>
+          <td class="label">👥 Team</td>
+          <td>✅ 可能</td>
+          <td>✅ 可能</td>
+          <td style="color:var(--text-dim);">組織全体への配布も可</td>
+        </tr>
+        <tr>
+          <td class="label">🏢 Enterprise</td>
+          <td>✅ 可能</td>
+          <td>✅ 可能</td>
+          <td style="color:var(--text-dim);">管理者が一括管理可能</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout warning">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>必須条件：コード実行をONにすること</strong>
+        どのプランでも、Skillsを使うには<strong>「コード実行とファイル作成」</strong>が有効になっている必要があります。次のセクションで設定方法を説明します。
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 3 ============ -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div>
+        <div class="section-title">コード実行をONにする</div>
+        <div class="section-subtitle">Mac・Windows 共通の手順です</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">🖥️</div>
+      <div class="callout-body">
+        <strong>この手順はブラウザ版 claude.ai で行います。</strong>
+        Mac・Windows どちらも同じ手順でOKです。ブラウザはChrome・Firefox・Safariいずれでも動作します。
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge both">Step 1</span>
+          <span class="step-title">設定ページを開く</span>
+        </div>
+        <div class="step-body">
+          <p>画面右上のアイコンをクリックし、メニューから<strong>「設定」（Settings）</strong>を選びます。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url">https://claude.ai/<span class="domain">chat</span></div>
+            </div>
+            <div class="browser-content">
+              <div class="ui-mock">
+                <div class="ui-nav">
+                  <div class="ui-logo">
+                    <div class="ui-logo-icon">C</div>
+                    Claude
+                  </div>
+                  <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+                    <div style="font-size:12px;color:var(--text-dim);">新しいチャット</div>
+                    <div style="position:relative;cursor:pointer;">
+                      <div style="width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">L</div>
+                      <!-- dropdown -->
+                      <div style="position:absolute;right:0;top:40px;background:#1e1e3a;border:1.5px solid var(--border);border-radius:10px;width:180px;padding:8px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,0.5);">
+                        <div style="padding:8px 12px;font-size:13px;color:var(--text-muted);border-radius:6px;">プロフィール</div>
+                        <div style="padding:8px 12px;font-size:13px;color:var(--text-muted);border-radius:6px;">カスタマイズ</div>
+                        <div style="padding:8px 12px;font-size:13px;background:rgba(99,102,241,0.2);color:#a5b4fc;border-radius:6px;font-weight:600;display:flex;align-items:center;gap:6px;">
+                          ⚙️ <span>設定（Settings）</span>
+                          <span style="margin-left:auto;background:#ef4444;color:white;padding:1px 6px;border-radius:4px;font-size:10px;">← ここ</span>
+                        </div>
+                        <div style="padding:8px 12px;font-size:13px;color:var(--text-muted);border-radius:6px;">ログアウト</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div style="padding:20px;text-align:center;color:var(--text-dim);font-size:13px;">
+                  チャット画面
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="arrow-list" style="margin-top:10px;">
+            <li><span class="arrow-marker a">A</span> 右上のアイコン（アルファベット1文字の丸）をクリック</li>
+            <li><span class="arrow-marker b">B</span> ドロップダウンが出るので「設定（Settings）」を選ぶ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge both">Step 2</span>
+          <span class="step-title">「機能」→「コード実行とファイル作成」をON</span>
+        </div>
+        <div class="step-body">
+          <p>設定画面のサイドバーから<strong>「機能（Features）」</strong>を開き、<strong>「コード実行とファイル作成」</strong>をONにします。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url">https://claude.ai/<span class="domain">settings/features</span></div>
+            </div>
+            <div class="browser-content">
+              <div class="ui-mock">
+                <div class="ui-nav">
+                  <div class="ui-logo"><div class="ui-logo-icon">C</div> Claude</div>
+                  <div style="margin-left:auto;font-size:12px;color:var(--text-dim);">⚙️ 設定</div>
+                </div>
+                <div class="ui-content">
+                  <div class="ui-sidebar">
+                    <div class="ui-sidebar-item">プロフィール</div>
+                    <div class="ui-sidebar-item active" style="border:1.5px solid #ef4444;">🔴 機能 (Features)</div>
+                    <div class="ui-sidebar-item">カスタマイズ</div>
+                    <div class="ui-sidebar-item">通知</div>
+                  </div>
+                  <div class="ui-main">
+                    <div class="ui-main-title">機能 (Features)</div>
+                    <div class="ui-main-desc">Claudeの高度な機能をON/OFFできます</div>
+                    <div class="toggle-row" style="border:1.5px solid #f59e0b;">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">💻</div>
+                        <div>
+                          <div class="toggle-label">コード実行とファイル作成</div>
+                          <div class="toggle-sub">Skills の動作に必要です ← 必ずONに！</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                    <div class="toggle-row">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">🔍</div>
+                        <div>
+                          <div class="toggle-label">ウェブ検索</div>
+                          <div class="toggle-sub">リアルタイム情報を検索</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                    <div class="toggle-row">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">🎨</div>
+                        <div>
+                          <div class="toggle-label">アーティファクト</div>
+                          <div class="toggle-sub">コードや文書を別パネルで表示</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="arrow-list" style="margin-top:10px;">
+            <li><span class="arrow-marker a">A</span> 左サイドバーの「機能（Features）」をクリック</li>
+            <li><span class="arrow-marker b">B</span> 「コード実行とファイル作成」のトグルスイッチを<strong>ON（緑色）</strong>にする</li>
+            <li><span class="arrow-marker c">C</span> 設定は自動保存されるので、保存ボタンは不要</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 4 ============ -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div>
+        <div class="section-title">既存スキルを有効化する</div>
+        <div class="section-subtitle">Anthropic が提供するプリセットをONにしよう</div>
+      </div>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:16px;">
+      Claudeには最初からいくつかのスキルが用意されています。まずはこれらを試してみるのが一番の近道。Wordファイルの作成・Excelの操作・PDF生成などがボタン一つで使えるようになります。
+    </p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge both">Step 1</span>
+          <span class="step-title">「カスタマイズ」→「スキル」を開く</span>
+        </div>
+        <div class="step-body">
+          <p>設定画面のサイドバーから<strong>「カスタマイズ（Customize）」→「スキル（Skills）」</strong>へ進みます。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url">https://claude.ai/<span class="domain">settings/skills</span></div>
+            </div>
+            <div class="browser-content">
+              <div class="ui-mock">
+                <div class="ui-nav">
+                  <div class="ui-logo"><div class="ui-logo-icon">C</div> Claude</div>
+                </div>
+                <div class="ui-content">
+                  <div class="ui-sidebar">
+                    <div class="ui-sidebar-item">プロフィール</div>
+                    <div class="ui-sidebar-item">機能</div>
+                    <div class="ui-sidebar-item active" style="border:1.5px solid #ef4444;">🔴 カスタマイズ</div>
+                    <div style="padding:4px 6px 4px 18px;font-size:11px;color:var(--text-dim);">↳ スタイル</div>
+                    <div style="padding:4px 6px 4px 18px;font-size:11px;background:rgba(99,102,241,0.15);border-radius:4px;color:#a5b4fc;border:1px solid rgba(255,200,0,0.4);">↳ ⭐ スキル (Skills)</div>
+                    <div class="ui-sidebar-item">通知</div>
+                  </div>
+                  <div class="ui-main">
+                    <div class="ui-main-title">スキル (Skills)</div>
+                    <div class="ui-main-desc">インストール済みのスキルを管理します</div>
+                    <div style="font-size:11px;color:var(--text-dim);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">Anthropic 提供</div>
+                    <div class="toggle-row">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">📄</div>
+                        <div>
+                          <div class="toggle-label">Word (DOCX)</div>
+                          <div class="toggle-sub">Word文書を作成・編集</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                    <div class="toggle-row">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">📊</div>
+                        <div>
+                          <div class="toggle-label">Excel (XLSX)</div>
+                          <div class="toggle-sub">スプレッドシートを生成</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                    <div class="toggle-row">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">📑</div>
+                        <div>
+                          <div class="toggle-label">PDF</div>
+                          <div class="toggle-sub">PDFを作成・読み取り</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                    <div class="toggle-row">
+                      <div class="toggle-info">
+                        <div class="toggle-icon">🖥️</div>
+                        <div>
+                          <div class="toggle-label">PowerPoint (PPTX)</div>
+                          <div class="toggle-sub">スライドを生成</div>
+                        </div>
+                      </div>
+                      <div class="toggle-switch"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="arrow-list" style="margin-top:10px;">
+            <li><span class="arrow-marker a">A</span> 「カスタマイズ（Customize）」→「スキル（Skills）」の順にクリック</li>
+            <li><span class="arrow-marker b">B</span> 使いたいスキルのトグルを<strong>ON（緑）</strong>にする</li>
+            <li><span class="arrow-marker c">C</span> 新しいチャットを開くと、すぐ反映される</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">✅</div>
+      <div class="callout-body">
+        <strong>試し方：Excelスキルをテストしてみよう</strong>
+        スキルをONにしたら、新しいチャットで「売上データの表をExcelファイルで作って」と入力してみてください。ダウンロードリンクが表示されれば成功です。
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 5 ============ -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div>
+        <div class="section-title">スキルのファイル構造を理解する</div>
+        <div class="section-subtitle">作成前の基礎知識</div>
+      </div>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">
+      カスタムスキルは<strong>フォルダ＋ファイル</strong>の組み合わせで作ります。最低限必要なのは<span class="highlight-text">SKILL.md というファイル1つだけ</span>。それをフォルダに入れてZIPにするだけで完成します。
+    </p>
+
+    <div class="zip-flow">
+      <div class="zip-box">
+        <div class="zip-box-icon">📁</div>
+        <div class="zip-box-label">フォルダ<br><small style="color:var(--text-dim);">my-skill/</small></div>
+      </div>
+      <div class="zip-arrow">+</div>
+      <div class="zip-box">
+        <div class="zip-box-icon">📝</div>
+        <div class="zip-box-label">SKILL.md<br><small style="color:var(--text-dim);">必須ファイル</small></div>
+      </div>
+      <div class="zip-arrow">→</div>
+      <div class="zip-box">
+        <div class="zip-box-icon">🗜️</div>
+        <div class="zip-box-label">ZIP圧縮<br><small style="color:var(--text-dim);">my-skill.zip</small></div>
+      </div>
+      <div class="zip-arrow">→</div>
+      <div class="zip-box result">
+        <div class="zip-box-icon">📤</div>
+        <div class="zip-box-label">アップロード<br><small style="color:#34d399;">完成！</small></div>
+      </div>
+    </div>
+
+    <div style="margin:20px 0;">
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:10px;">フォルダの中身（例）：</p>
+      <div class="file-tree">
+        <span class="tree-folder">📁 my-skill/</span><br>
+        <span class="tree-indent"><span class="tree-important">📄 SKILL.md</span><span class="tree-badge">必須</span></span><br>
+        <span class="tree-indent"><span class="tree-file">📄 REFERENCE.md</span><span class="tree-badge ok">任意</span> ← 補足資料</span><br>
+        <span class="tree-indent"><span class="tree-folder">📁 scripts/</span><span class="tree-badge ok">任意</span> ← Pythonなどのスクリプト</span><br>
+        <span class="tree-indent"><span class="tree-folder">📁 assets/</span><span class="tree-badge ok">任意</span> ← 画像・テンプレート</span>
+      </div>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <strong>ZIPの作り方に注意！</strong>
+        ZIPファイルを作るとき、<strong>フォルダごと圧縮してください</strong>。フォルダの中身だけを選んで圧縮するとアップロードに失敗します。正しい構造は「ZIPを展開すると最初にフォルダが現れる」形です。
+      </div>
+    </div>
+
+    <div class="os-split">
+      <div class="os-card">
+        <div class="os-card-header mac">🍎 正しい構造（Mac）</div>
+        <div class="os-card-body">
+          <div class="file-tree" style="font-size:12px;">
+            <span style="color:#6ee7b7;">my-skill.zip</span><br>
+            <span class="tree-indent tree-folder">└ my-skill/</span><br>
+            <span style="padding-left:40px;" class="tree-important">└ SKILL.md</span>
+          </div>
+        </div>
+      </div>
+      <div class="os-card">
+        <div class="os-card-header win">🪟 正しい構造（Windows）</div>
+        <div class="os-card-body">
+          <div class="file-tree" style="font-size:12px;">
+            <span style="color:#a5b4fc;">my-skill.zip</span><br>
+            <span class="tree-indent tree-folder">└ my-skill/</span><br>
+            <span style="padding-left:40px;" class="tree-important">└ SKILL.md</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 6 ============ -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div>
+        <div class="section-title">SKILL.md を書く</div>
+        <div class="section-subtitle">スキルの「中身」を作成しよう</div>
+      </div>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:14px;margin-bottom:20px;">
+      SKILL.md はMarkdownというシンプルな記法で書きます。難しいコードは一切不要で、「名前」と「説明」と「指示文」の3つを書くだけでOKです。
+    </p>
+
+    <div class="highlight-block blue">
+      <h4>📌 SKILL.md の基本テンプレート</h4>
+      <p>以下をコピーして、カスタマイズするだけで完成します。</p>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">Markdown (SKILL.md)</span>
+        <span class="code-copy">コピー</span>
+      </div>
+      <div class="code-body">
+<span class="code-comment">--- ← ここからYAML（設定情報）</span><br>
+<span class="code-key">name</span><span class="code-val">: my-skill-name</span><br>
+<span class="code-key">description</span><span class="code-val">: このスキルが何をするか・いつ使うかを書く。</span><br>
+<span class="code-comment">  「〇〇について質問されたら必ず使う」など具体的に書くほど精度UP。</span><br>
+<span class="code-comment">--- ← ここまでYAML</span><br>
+<br>
+<span class="code-heading"># スキル名</span><br>
+<br>
+<span class="code-heading">## 概要</span><br>
+<span class="code-str">このスキルの目的と使い方を説明します。</span><br>
+<br>
+<span class="code-heading">## Claudeへの指示</span><br>
+<span class="code-str">- 指示1：文体は〇〇スタイルで書くこと</span><br>
+<span class="code-str">- 指示2：必ず箇条書きを使うこと</span><br>
+<span class="code-str">- 指示3：専門用語は初心者向けに解説を加えること</span><br>
+<br>
+<span class="code-heading">## 出力例</span><br>
+<span class="code-str">（良い出力の例を1〜2つ書いておくと精度が上がる）</span>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="highlight-block yellow">
+        <h4>🔑 descriptionが最重要！</h4>
+        <p><code>description</code>欄はClaudeがスキルを使うかどうか判断する唯一の手がかりです。<strong>いつ・どんな場合に使うべきか</strong>を具体的に書きましょう。「〇〇と言われたら必ずこのスキルを使うこと」のように少し強めに書くほど、正しく発動しやすくなります。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <p style="color:var(--text-muted);font-size:13px;margin-bottom:12px;">✅ 実際の例（ライティングスタイルスキル）：</p>
+      <div class="code-block">
+        <div class="code-header">
+          <span class="code-lang">実例 SKILL.md</span>
+        </div>
+        <div class="code-body">
+<span class="code-comment">---</span><br>
+<span class="code-key">name</span><span class="code-val">: leo-writing-style</span><br>
+<span class="code-key">description</span><span class="code-val">: レオの文体・口調を再現するスキル。SNS投稿・ブログ・</span><br>
+<span class="code-val">  メルマガを書くとき、「レオのように書いて」「このスタイルで」</span><br>
+<span class="code-val">  などと言われたら必ずこのスキルを使うこと。</span><br>
+<span class="code-comment">---</span><br>
+<br>
+<span class="code-heading"># Leo Writing Style</span><br>
+<br>
+<span class="code-heading">## 文体ルール</span><br>
+<span class="code-str">- テンポよく短い文と長い文を交互に使う</span><br>
+<span class="code-str">- 【】で見出しを作る（〇〇はNGで【〇〇】を使う）</span><br>
+<span class="code-str">- 読者に語りかけるように書く（「〜ですよね？」OK）</span><br>
+<span class="code-str">- 行末は「です・ます」と「だ・である」を混ぜない</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">🤖</div>
+      <div class="callout-body">
+        <strong>Claudeに書いてもらう方法もあります</strong>
+        チャットで「私のスキルファイルを作って。質問してください」と入力すると、Claudeがインタビューしながら自動でSKILL.mdを生成してくれます。出来上がったら「コピー」して使えばOK。
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 7 ============ -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <div>
+        <div class="section-title">ZIPファイルを作る（Mac編）</div>
+        <div class="section-subtitle">ターミナル不要・Finder だけで完結</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">🍎</div>
+      <div class="callout-body">
+        <strong>Macユーザーへ</strong>
+        特別なソフトは不要です。macOS標準機能だけでZIPを作れます。
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge mac">Mac</span>
+          <span class="step-title">①フォルダを作る</span>
+        </div>
+        <div class="step-body">
+          <p>デスクトップ（または任意の場所）に新しいフォルダを作成します。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url" style="color:#fbbf24;">📁 Finder</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#1e1e3a;padding:20px;">
+                <div style="background:#252540;border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                  <div style="background:#2d2d4e;padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);">
+                    <span style="font-size:12px;color:var(--text-dim);">🖥️ デスクトップ</span>
+                  </div>
+                  <div style="padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
+                    <!-- Right click menu -->
+                    <div style="position:relative;width:100%;">
+                      <div style="background:#1a1a2e;border:1.5px solid var(--border);border-radius:8px;padding:8px;width:200px;box-shadow:0 8px 24px rgba(0,0,0,0.5);">
+                        <div style="padding:6px 10px;font-size:12px;color:var(--text-dim);border-radius:4px;margin-bottom:2px;">情報を見る</div>
+                        <div style="padding:6px 10px;font-size:12px;color:var(--text-dim);border-radius:4px;margin-bottom:2px;">表示オプション</div>
+                        <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+                        <div style="padding:6px 10px;font-size:12px;background:rgba(99,102,241,0.2);color:#a5b4fc;border-radius:4px;font-weight:600;border:1px solid rgba(255,200,0,0.4);">
+                          📁 新規フォルダ ← クリック
+                        </div>
+                        <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+                        <div style="padding:6px 10px;font-size:12px;color:var(--text-dim);border-radius:4px;">その他...</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="numbered-steps" style="margin-top:12px;">
+            <li>Finderのデスクトップで<strong>右クリック（2本指クリック）</strong></li>
+            <li>「新規フォルダ」を選択</li>
+            <li>フォルダ名を <span class="inline-key">my-skill</span> など<strong>わかりやすい英語名</strong>にする（スキルのnameと同じ名前が◎）</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge mac">Mac</span>
+          <span class="step-title">②SKILL.mdファイルをフォルダに入れる</span>
+        </div>
+        <div class="step-body">
+          <p>テキストエディタで書いたSKILL.mdを、作ったフォルダの中に保存します。</p>
+
+          <div class="highlight-block green">
+            <h4>📝 Macでの推奨テキストエディタ</h4>
+            <p>
+              <strong>標準「テキストエディット」</strong>：Launchpadで検索できます。保存時に「.md」の拡張子を手動で付けること。<br><br>
+              <strong>無料ツール「VS Code」</strong>：コーディング用エディタですが直感的に使えます。見た目が整いやすくおすすめ。<br><br>
+              ファイル名は必ず <span class="inline-key">SKILL.md</span>（大文字のSKILL）にしてください。
+            </p>
+          </div>
+
+          <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-body">
+              <strong>テキストエディットの落とし穴</strong>
+              macOS標準の「テキストエディット」はデフォルトで「リッチテキスト（.rtf）」形式で保存します。使う前に<strong>「フォーマット → テキストにする」</strong>を選んでプレーンテキストに切り替えてください。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge mac">Mac</span>
+          <span class="step-title">③フォルダをZIP圧縮する</span>
+        </div>
+        <div class="step-body">
+          <p>フォルダを右クリックして「〇〇を圧縮」を選ぶだけで完成します。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url" style="color:#fbbf24;">📁 Finder</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#1e1e3a;padding:20px;">
+                <div style="display:flex;align-items:flex-start;gap:20px;">
+                  <!-- Folder icon -->
+                  <div style="text-align:center;cursor:pointer;">
+                    <div style="font-size:48px;filter:drop-shadow(0 2px 8px rgba(99,102,241,0.4));">📁</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">my-skill</div>
+                  </div>
+                  <!-- Right click menu -->
+                  <div style="background:#1a1a2e;border:1.5px solid var(--border);border-radius:8px;padding:8px;width:220px;box-shadow:0 8px 24px rgba(0,0,0,0.5);">
+                    <div style="padding:6px 10px;font-size:12px;color:var(--text-dim);border-radius:4px;margin-bottom:2px;">開く</div>
+                    <div style="padding:6px 10px;font-size:12px;color:var(--text-dim);border-radius:4px;margin-bottom:2px;">情報を見る</div>
+                    <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+                    <div style="padding:6px 10px;font-size:12px;background:rgba(16,185,129,0.2);color:#34d399;border-radius:4px;font-weight:600;border:1px solid rgba(16,185,129,0.4);">
+                      🗜️「my-skill」を圧縮 ← ここ
+                    </div>
+                    <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+                    <div style="padding:6px 10px;font-size:12px;color:var(--text-dim);border-radius:4px;">コピー</div>
+                  </div>
+                </div>
+                <div style="margin-top:16px;display:flex;align-items:center;gap:12px;">
+                  <div style="text-align:center;">
+                    <div style="font-size:36px;">📁</div>
+                    <div style="font-size:11px;color:var(--text-dim);">my-skill</div>
+                  </div>
+                  <div style="font-size:20px;color:var(--accent2);">→</div>
+                  <div style="text-align:center;">
+                    <div style="font-size:36px;">🗜️</div>
+                    <div style="font-size:11px;color:#34d399;font-weight:600;">my-skill.zip</div>
+                  </div>
+                  <div style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:4px 10px;font-size:11px;color:#34d399;">✅ 完成！</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="numbered-steps" style="margin-top:12px;">
+            <li><span class="inline-key">my-skill</span> フォルダを<strong>右クリック</strong></li>
+            <li>メニューから<strong>「"my-skill"を圧縮」</strong>を選ぶ</li>
+            <li>同じ場所に <span class="inline-key">my-skill.zip</span> が生成されたら完成</li>
+          </ol>
+
+          <div class="highlight-block yellow">
+            <h4>⚠️ macOSの隠しファイルに注意</h4>
+            <p>macOSはZIP内に<code>__MACOSX</code>フォルダや<code>.DS_Store</code>ファイルを混入させることがあります。アップロード自体には問題ないことがほとんどですが、気になる場合はTerminalで<code>zip -r my-skill.zip my-skill -x "*.DS_Store"</code>と入力するとクリーンなZIPが作れます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 8 ============ -->
+  <div class="section" id="s8">
+    <div class="section-header">
+      <div class="section-number">8</div>
+      <div>
+        <div class="section-title">ZIPファイルを作る（Windows編）</div>
+        <div class="section-subtitle">エクスプローラーだけで完結します</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">🪟</div>
+      <div class="callout-body">
+        <strong>Windowsユーザーへ</strong>
+        Windows 10・11ともにZIP圧縮は標準搭載されています。追加ソフトは不要です。
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge win">Windows</span>
+          <span class="step-title">①フォルダを作る</span>
+        </div>
+        <div class="step-body">
+          <p>デスクトップで右クリックして新しいフォルダを作成します。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url" style="color:#a5b4fc;">🪟 Windowsデスクトップ</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#1a1a2e;padding:20px;">
+                <div style="display:flex;gap:20px;align-items:flex-start;">
+                  <div style="background:#1e1e3a;border:1px solid var(--border);border-radius:4px;width:220px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.5);">
+                    <div style="padding:6px 12px;font-size:12px;color:var(--text-dim);border-bottom:1px solid var(--border);background:#2d2d4e;">右クリックメニュー</div>
+                    <div style="padding:4px 8px;">
+                      <div style="padding:5px 8px;font-size:12px;color:var(--text-dim);">表示</div>
+                      <div style="padding:5px 8px;font-size:12px;color:var(--text-dim);">並べ替え</div>
+                      <div style="height:1px;background:var(--border);margin:4px 0;"></div>
+                      <div style="padding:5px 8px;font-size:12px;color:var(--text-dim);">貼り付け</div>
+                      <div style="height:1px;background:var(--border);margin:4px 0;"></div>
+                      <div style="padding:5px 8px;font-size:12px;background:rgba(99,102,241,0.2);color:#a5b4fc;border-radius:4px;font-weight:600;border:1px solid rgba(255,200,0,0.4);">
+                        📁 新規作成 &gt; フォルダー ← ここ
+                      </div>
+                      <div style="height:1px;background:var(--border);margin:4px 0;"></div>
+                      <div style="padding:5px 8px;font-size:12px;color:var(--text-dim);">プロパティ</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="numbered-steps" style="margin-top:12px;">
+            <li>デスクトップで<strong>右クリック</strong></li>
+            <li>「新規作成」→「フォルダー」を選ぶ</li>
+            <li>フォルダ名を <span class="inline-key">my-skill</span> のような英語名にする（スペースは使わないこと）</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge win">Windows</span>
+          <span class="step-title">②SKILL.mdファイルをメモ帳で作成する</span>
+        </div>
+        <div class="step-body">
+          <p>Windowsのメモ帳でSKILL.mdを作成します。拡張子の設定に注意が必要です。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url" style="color:#a5b4fc;">📝 メモ帳 — 名前を付けて保存</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#1e1e3a;padding:20px;">
+                <div style="background:#2d2d4e;border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+                  <div style="background:#3d3d5e;padding:8px 12px;font-size:12px;color:var(--text-dim);border-bottom:1px solid var(--border);">名前を付けて保存</div>
+                  <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="font-size:12px;color:var(--text-dim);min-width:80px;">ファイル名:</span>
+                      <div style="flex:1;background:#1a1a2e;border:1.5px solid #f59e0b;border-radius:4px;padding:6px 10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#fbbf24;">SKILL.md</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="font-size:12px;color:var(--text-dim);min-width:80px;">ファイルの種類:</span>
+                      <div style="flex:1;background:#1a1a2e;border:1.5px solid #ef4444;border-radius:4px;padding:6px 10px;font-size:12px;color:#f87171;font-weight:600;">すべてのファイル (*.*) ← 必ずこれを選ぶ！</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="font-size:12px;color:var(--text-dim);min-width:80px;">文字コード:</span>
+                      <div style="flex:1;background:#1a1a2e;border:1px solid var(--border);border-radius:4px;padding:6px 10px;font-size:12px;color:var(--text-muted);">UTF-8</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="arrow-list" style="margin-top:12px;">
+            <li><span class="arrow-marker a">A</span> スタートメニューから「メモ帳」を開く</li>
+            <li><span class="arrow-marker b">B</span> SKILL.mdの内容を入力する</li>
+            <li><span class="arrow-marker c">C</span> 「ファイル → 名前を付けて保存」を開く</li>
+            <li><span class="arrow-marker d">D</span> ファイル名を <span class="inline-key">SKILL.md</span> と入力</li>
+            <li><span class="arrow-marker e">E</span> 「ファイルの種類」を<strong>「すべてのファイル (*.*)」</strong>に変更（ここが重要！）</li>
+          </ul>
+
+          <div class="callout danger">
+            <div class="callout-icon">🚨</div>
+            <div class="callout-body">
+              <strong>「テキスト文書 (*.txt)」のままだと失敗します</strong>
+              デフォルトのままで保存すると <span class="inline-key">SKILL.md.txt</span> になってしまいます。必ず「すべてのファイル」に変えてから保存してください。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge win">Windows</span>
+          <span class="step-title">③フォルダをZIP圧縮する（Windows 10/11）</span>
+        </div>
+        <div class="step-body">
+          <p>エクスプローラーでフォルダを右クリックしてZIPに圧縮します。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url" style="color:#a5b4fc;">🪟 エクスプローラー</div>
+            </div>
+            <div class="browser-content">
+              <div style="background:#1a1a2e;padding:20px;">
+                <div style="display:flex;gap:16px;align-items:flex-start;">
+                  <div style="text-align:center;">
+                    <div style="font-size:40px;">📁</div>
+                    <div style="font-size:11px;color:var(--text-muted);">my-skill</div>
+                  </div>
+                  <div style="background:#1e1e3a;border:1px solid var(--border);border-radius:4px;min-width:200px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.4);">
+                    <div style="padding:5px 10px;font-size:12px;background:#3d3d5e;color:var(--text-dim);border-bottom:1px solid var(--border);">コンテキストメニュー</div>
+                    <div style="padding:4px 8px;">
+                      <div style="padding:5px 8px;font-size:12px;color:var(--text-dim);">開く</div>
+                      <div style="height:1px;background:var(--border);margin:3px 0;"></div>
+                      <div style="padding:5px 8px;font-size:12px;background:rgba(99,102,241,0.2);color:#a5b4fc;border-radius:4px;font-weight:600;border:1px solid rgba(255,200,0,0.4);">
+                        🗜️ ZIPファイルに圧縮する ← ここ
+                      </div>
+                      <div style="height:1px;background:var(--border);margin:3px 0;"></div>
+                      <div style="padding:5px 8px;font-size:12px;color:var(--text-dim);">コピー</div>
+                    </div>
+                  </div>
+                </div>
+                <div style="margin-top:16px;padding:10px;background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);border-radius:6px;font-size:12px;color:#34d399;">
+                  ✅ 「my-skill.zip」が同じフォルダに作成されます
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ol class="numbered-steps" style="margin-top:12px;">
+            <li><span class="inline-key">my-skill</span> フォルダを右クリック</li>
+            <li>「ZIPファイルに圧縮する」（Windows 11）または「送る → 圧縮（zip 形式）フォルダー」（Windows 10）を選ぶ</li>
+            <li><span class="inline-key">my-skill.zip</span> が作成されたら完成</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 9 ============ -->
+  <div class="section" id="s9">
+    <div class="section-header">
+      <div class="section-number">9</div>
+      <div>
+        <div class="section-title">ZIPファイルをアップロードする</div>
+        <div class="section-subtitle">Mac・Windows 共通の手順です</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge both">Step 1</span>
+          <span class="step-title">設定→スキル画面を開く</span>
+        </div>
+        <div class="step-body">
+          <p>設定の「カスタマイズ → スキル」ページへ移動します（Section 4 の手順と同じです）。</p>
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url">https://claude.ai/<span class="domain">settings/skills</span></div>
+            </div>
+            <div class="browser-content">
+              <div class="ui-mock">
+                <div class="ui-nav">
+                  <div class="ui-logo"><div class="ui-logo-icon">C</div> Claude</div>
+                </div>
+                <div class="ui-content">
+                  <div class="ui-sidebar">
+                    <div class="ui-sidebar-item active">カスタマイズ</div>
+                    <div style="padding:4px 6px 4px 18px;font-size:11px;background:rgba(99,102,241,0.15);border-radius:4px;color:#a5b4fc;">↳ スキル (Skills)</div>
+                  </div>
+                  <div class="ui-main">
+                    <div class="ui-main-title">スキル (Skills)</div>
+                    <div class="ui-main-desc">カスタムスキルをアップロードして追加できます</div>
+                    <div style="border:2px dashed rgba(99,102,241,0.4);border-radius:10px;padding:24px;text-align:center;cursor:pointer;background:rgba(99,102,241,0.05);margin-top:16px;" id="upload-area">
+                      <div style="font-size:28px;margin-bottom:8px;">📤</div>
+                      <div style="font-size:13px;font-weight:700;color:#a5b4fc;margin-bottom:4px;">スキルをアップロード</div>
+                      <div style="font-size:11px;color:var(--text-dim);">ZIPファイル (.zip) をドラッグ＆ドロップ</div>
+                      <div style="font-size:11px;color:var(--text-dim);">または</div>
+                      <div style="display:inline-block;background:var(--primary);color:white;padding:6px 16px;border-radius:6px;font-size:12px;margin-top:6px;cursor:pointer;">
+                        ファイルを選択 ← ここをクリック
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-header">
+          <span class="step-badge both">Step 2</span>
+          <span class="step-title">ZIPをアップロードする</span>
+        </div>
+        <div class="step-body">
+          <p>作成した <span class="inline-key">my-skill.zip</span> をドラッグ＆ドロップするか、「ファイルを選択」ボタンから選びます。</p>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+              </div>
+              <div class="browser-url">https://claude.ai/<span class="domain">settings/skills</span></div>
+            </div>
+            <div class="browser-content">
+              <div class="ui-mock">
+                <div style="padding:16px;">
+                  <div style="font-size:14px;font-weight:700;margin-bottom:4px;">スキル (Skills)</div>
+                  <div style="font-size:11px;color:var(--text-dim);margin-bottom:16px;">アップロードが完了したスキルが一覧表示されます</div>
+
+                  <!-- Uploaded skill -->
+                  <div style="background:#0d1117;border:1px solid rgba(16,185,129,0.4);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                    <div style="width:36px;height:36px;background:rgba(16,185,129,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">✅</div>
+                    <div style="flex:1;">
+                      <div style="font-size:13px;font-weight:700;color:#34d399;">my-skill</div>
+                      <div style="font-size:11px;color:var(--text-dim);">カスタムスキル • アップロード済み</div>
+                    </div>
+                    <div class="toggle-switch"></div>
+                  </div>
+
+                  <!-- Border -->
+                  <div style="border:2px dashed rgba(99,102,241,0.3);border-radius:10px;padding:16px;text-align:center;margin-top:12px;">
+                    <div style="font-size:22px;margin-bottom:6px;">📤</div>
+                    <div style="font-size:12px;font-weight:700;color:#a5b4fc;">さらにスキルを追加</div>
+                    <div style="font-size:11px;color:var(--text-dim);">ZIPファイルをドロップ</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="arrow-list" style="margin-top:12px;">
+            <li><span class="arrow-marker a">A</span> アップロードが完了すると一覧に表示される</li>
+            <li><span class="arrow-marker b">B</span> トグルスイッチをON（緑）にする</li>
+            <li><span class="arrow-marker c">C</span> 新しいチャットを開いてテストする</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ============ SECTION 10 ============ -->
+  <div class="section" id="s10">
+    <div class="section-header">
+      <div class="section-number">10</div>
+      <div>
+        <div class="section-title">動作確認・よくある問題</div>
+        <div class="section-subtitle">うまく動かないときはここを確認</div>
+      </div>
+    </div>
+
+    <div class="callout success">
+      <div class="callout-icon">✅</div>
+      <div class="callout-body">
+        <strong>動作確認の方法</strong>
+        スキルをONにしたら、新しいチャットを開いてスキルに書いた内容に関連する質問をしてみましょう。スキルが発動していれば、設定した文体・ルール・知識がClaudeの返答に反映されるはずです。
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <p style="font-weight:700;margin-bottom:16px;color:var(--text);">🔧 よくある問題と解決策</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-header">
+            <span class="step-badge" style="background:#ef4444;">問題1</span>
+            <span class="step-title">スキルがうまく発動しない</span>
+          </div>
+          <div class="step-body">
+            <p>Claudeがスキルを読み込んでいる気配がない場合の対処法です。</p>
+            <ul class="arrow-list">
+              <li><span class="arrow-marker a">A</span> <strong>description欄を見直す</strong>：いつ・どんな状況で使うかをより具体的に書く。「〇〇と言われたら必ずこのスキルを使うこと」のように強調する。</li>
+              <li><span class="arrow-marker b">B</span> <strong>新しいチャットで試す</strong>：既存のチャットにはスキルが反映されないことがある。必ず新規チャットで確認する。</li>
+              <li><span class="arrow-marker c">C</span> <strong>コード実行がONか確認</strong>：設定→機能→コード実行とファイル作成がONになっているか再確認。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-header">
+            <span class="step-badge" style="background:#ef4444;">問題2</span>
+            <span class="step-title">ZIPのアップロードでエラーが出る</span>
+          </div>
+          <div class="step-body">
+            <ul class="arrow-list">
+              <li><span class="arrow-marker a">A</span> <strong>フォルダ構造を確認</strong>：ZIPを展開したとき、最初にフォルダが現れるか確認。中身だけを直接ZIPにしているとエラーになる。</li>
+              <li><span class="arrow-marker b">B</span> <strong>SKILL.md の名前を確認</strong>：大文字の「SKILL」・拡張子「.md」になっているか確認。「skill.md」や「SKILL.md.txt」だとNG。</li>
+              <li><span class="arrow-marker c">C</span> <strong>YAMLの書式を確認</strong>：<code>---</code>の前後に余分なスペースや文字がないか確認。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-header">
+            <span class="step-badge" style="background:#f59e0b;color:#000;">問題3</span>
+            <span class="step-title">スキルが毎回発動して邪魔</span>
+          </div>
+          <div class="step-body">
+            <ul class="arrow-list">
+              <li><span class="arrow-marker a">A</span> <strong>description を絞り込む</strong>：「特定のキーワードが含まれる場合のみ使う」など、発動条件をより厳密に書く。</li>
+              <li><span class="arrow-marker b">B</span> <strong>一時的にOFFにする</strong>：設定→スキルのトグルをOFFにすれば即座に無効化できる。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div style="margin-top:32px;background:var(--card);border:1px solid rgba(99,102,241,0.3);border-radius:16px;padding:24px;">
+      <p style="font-weight:700;font-size:16px;margin-bottom:16px;color:#a5b4fc;">📋 全体の流れ まとめ</p>
+      <ol class="numbered-steps">
+        <li>設定 → 機能 → <strong>「コード実行とファイル作成」をON</strong></li>
+        <li>設定 → カスタマイズ → スキル で<strong>既存スキルをON</strong>（試しに使ってみる）</li>
+        <li><strong>SKILL.mdファイル</strong>を作成（テンプレートをベースにカスタマイズ）</li>
+        <li>フォルダに入れて<strong>ZIP圧縮</strong>（フォルダごと圧縮！）</li>
+        <li>設定 → スキル画面で<strong>ZIPをアップロード</strong></li>
+        <li>新しいチャットを開いて<strong>動作確認</strong></li>
+        <li>うまく動かない場合は<strong>description欄を強化</strong>して再アップロード</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;">🎉 以上で設定完了です！</p>
+  <p>スキルを使いこなすと、Claudeへの毎回の説明が不要になり、作業スピードが大幅に上がります。<br>まずは小さな1スキルから試してみてください。</p>
+  <p style="margin-top:16px;">公式ドキュメント：<a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">How to create custom Skills</a> ｜ <a href="https://github.com/anthropics/skills">公式スキル集（GitHub）</a></p>
+</div>
+
+</body>
+</html>
